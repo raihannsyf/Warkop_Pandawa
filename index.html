@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Kopi Pandawa - Kopi Terbaik di Kota</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(20, 15, 10, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(20, 15, 10, 0.98);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #f4a460, #ff8c42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #f4a460, #ff8c42);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(20, 15, 10, 0.8), rgba(61, 40, 23, 0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%232d1810;stop-opacity:1" /><stop offset="100%" style="stop-color:%234a2f1a;stop-opacity:1" /></linearGradient></defs><rect fill="url(%23bg)" width="1920" height="1080"/><circle fill="%23f4a460" opacity="0.03" cx="300" cy="200" r="150"/><circle fill="%23f4a460" opacity="0.03" cx="1200" cy="600" r="200"/><circle fill="%23ff8c42" opacity="0.02" cx="800" cy="300" r="180"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(244, 164, 96, 0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ffffff, #f4a460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: #f4a460;
+            animation: slideIn 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #f4a460, #ff8c42);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(244, 164, 96, 0.4);
+            animation: slideIn 1s ease-out 0.9s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(244, 164, 96, 0.6);
+        }
+
+        .floating-coffee {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+
+        .coffee1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .coffee2 { top: 60%; right: 15%; animation-delay: 5s; }
+        .coffee3 { bottom: 20%; left: 20%; animation-delay: 10s; }
+
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #3d2817, #6b4423);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #f4a460, #ff8c42);
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(244, 164, 96, 0.1), rgba(255, 140, 66, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(244, 164, 96, 0.3);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #6b4423, #8b5a3c, #a67c52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .menu-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-content h3 {
+            color: #3d2817;
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+
+        .menu-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #f4a460, #ff8c42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #f9f5f0 0%, #fff8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '☕';
+            position: absolute;
+            font-size: 30rem;
+            opacity: 0.03;
+            right: -5%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #6b4423, #8b5a3c, #a67c52);
+            height: 500px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: #f4a460;
+            box-shadow: 0 20px 60px rgba(107, 68, 35, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 60%);
+        }
+
+        .features {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #3d2817, #2d1810);
+            color: white;
+        }
+
+        .features h2 {
+            background: linear-gradient(135deg, #f4a460, #ff8c42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(244, 164, 96, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(244, 164, 96, 0.2);
+            transition: all 0.4s;
+        }
+
+        .feature-item:hover {
+            background: rgba(244, 164, 96, 0.2);
+            border-color: #f4a460;
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            color: #f4a460;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #2d1810, #3d2817);
+            color: white;
+        }
+
+        .contact h2 {
+            background: linear-gradient(135deg, #f4a460, #ff8c42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(244, 164, 96, 0.15), rgba(255, 140, 66, 0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(244, 164, 96, 0.3);
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, rgba(244, 164, 96, 0.25), rgba(255, 140, 66, 0.2));
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(244, 164, 96, 0.3);
+        }
+
+        .contact-item h3 {
+            color: #f4a460;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #1a1410;
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            border-top: 3px solid rgba(244, 164, 96, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f4a460, #ff8c42);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(244, 164, 96, 0.5);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(244, 164, 96, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">☕ Warung Kopi Pandawa</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#features">Keunggulan</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="floating-coffee coffee1">☕</div>
+        <div class="floating-coffee coffee2">☕</div>
+        <div class="floating-coffee coffee3">☕</div>
+        
+        <div class="hero-content">
+            <h1>Warung Kopi Pandawa</h1>
+            <p>Nikmati Kopi Tradisional dengan Cita Rasa Modern</p>
+            <a href="#menu" class="btn">Lihat Menu Kami</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Menu Favorit Kami</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Minuman 1.jpeg" alt="Es Milo Pandawa">
+                </div>
+                <div class="menu-content">
+                    <h3>Es Milo Pandawa</h3>
+                    <p>Es milo khas pandawa.</p>
+                    <div class="price">Rp 8.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Minuman 2.jpeg" alt="Es Kopi Itam Pandawa">
+                </div>
+                <div class="menu-content">
+                    <h3>Es Kopi Hitam Pandawa</h3>
+                    <p>Cita rasa kopi binjai yang autentik.</p>
+                    <div class="price">Rp 5.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Minuman 3.jpeg" alt="Kopi Susu Pandawa">
+                </div>
+                <div class="menu-content">
+                    <h3>Kopi Susu Pandawa</h3>
+                    <p>Perpaduan rasa kopi khas binjai dengan susu yang autentik.</p>
+                    <div class="price">Rp8.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Minuman 4.jpeg" alt="Teh Tarik">
+                </div>
+                <div class="menu-content">
+                    <h3>Teh Tarik</h3>
+                    <p>Perpaduan teh dan susu yang autentik.</p>
+                    <div class="price">Rp 8.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Makanan 1.jpeg" alt="Ayam penyet pandawa">
+                </div>
+                <div class="menu-content">
+                    <h3>Ayam Penyet Pandawa</h3>
+                    <p>Perpaduan ayam khas rumahan dan sambal yang pedas menambah nikmat.</p>
+                    <div class="price">Rp 15.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Makanan 2.jpeg" alt="Nasi Goreng Kampung">
+                </div>
+                <div class="menu-content">
+                    <h3>Nasi Goreng Kampung</h3>
+                    <p>Nasi goreng dengan cita rasa rumahan yang khas.</p>
+                    <div class="price">Rp 15.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Makanan 4.jpeg" alt="Lele Goreng">
+                </div>
+                <div class="menu-content">
+                    <h3>Lele Goreng</h3>
+                    <p>Cita rasa rumahan yang khas.</p>
+                    <div class="price">Rp 15.000</div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-image">
+                    <img src="./asset/Makanan 3.jpeg" alt="Indomie Kuah">
+                </div>
+                <div class="menu-content">
+                    <h3>Indomie Kuah</h3>
+                    <p>Cita rasa indomie dengan kuah yang segar.</p>
+                    <div class="price">Rp 10.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Keunggulan Kami</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🌟</div>
+                <h3>Biji Kopi Premium</h3>
+                <p>Menggunakan biji kopi pilihan terbaik dari berbagai daerah di Indonesia</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">👨‍🍳</div>
+                <h3>Barista Profesional</h3>
+                <p>Disajikan oleh barista berpengalaman dengan teknik racikan tradisional</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🏡</div>
+                <h3>Suasana Nyaman</h3>
+                <p>Tempat yang cozy dan asri, cocok untuk bersantai atau meeting</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>Harga Terjangkau</h3>
+                <p>Kualitas premium dengan harga yang ramah di kantong</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Tentang Kami</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Warung Kopi Pandawa hadir sejak tahun 2020 dengan misi menghadirkan pengalaman ngopi yang hangat dan bersahabat. Kami menggunakan biji kopi pilihan terbaik dari berbagai daerah di Indonesia, diracik dengan resep tradisional yang telah turun-temurun.</p>
+                
+                <p>Suasana warung yang nyaman dan pelayanan yang ramah membuat Warung Kopi Pandawa menjadi tempat favorit untuk berkumpul bersama keluarga, teman, atau sekadar menikmati waktu sendiri sambil menikmati secangkir kopi yang sempurna.</p>
+                
+                <p>Dengan harga terjangkau dan kualitas terbaik, kami berkomitmen untuk selalu memberikan yang terbaik bagi pelanggan setia kami. Setiap cangkir kopi yang kami sajikan adalah hasil dari dedikasi dan kecintaan kami terhadap dunia kopi.</p>
+            </div>
+            <div class="about-image">
+                <img src="./asset/Logo.jpeg" alt="">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Hubungi Kami</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍</h3>
+                <p><strong>Alamat</strong><br>Jl. Enggang<br>Binjai, Sumatera Utara<br>Indonesia</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞</h3>
+                <p><strong>Telepon</strong><br>+62 895-0631-7210<br><br>WhatsApp Ready</p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰</h3>
+                <p><strong>Jam Buka</strong><br>Senin - Minggu<br>09:00 - 24:00 WIB<br>Buka Setiap Hari</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Warung Kopi Pandawa. Semua Hak Dilindungi.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Dibuat dengan ❤️ untuk pecinta kopi</p>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop">↑</div>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+                scrollTop.classList.add('visible');
+            } else {
+                header.classList.remove('scrolled');
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-item, .feature-item, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
